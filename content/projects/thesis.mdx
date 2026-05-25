@@ -10,6 +10,21 @@ repository: raham24
 A comparative performance study of multi-scalar multiplication (MSM) acceleration for zero-knowledge proof systems, evaluated across a CPU baseline, a single consumer GPU, and a multi-GPU HPC cluster. Completed at Hofstra University under the supervision of Dr. Xiang Fu.
 </div>
 
+<div className="text-center text-zinc-600 italic mt-6">
+Approved by the thesis committee on May 13, 2026.
+</div>
+
+<div className="text-center">
+<a
+  href="/Thesis.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-block px-6 py-3 mt-4 font-medium text-white no-underline rounded-md bg-zinc-900 hover:bg-zinc-700 transition-colors"
+>
+  Read the full thesis (PDF) &rarr;
+</a>
+</div>
+
 ## Why MSM
 
 Zero-knowledge proofs have moved out of cryptographic theory and into production systems for blockchain scalability, privacy-preserving identity, and verifiable computation. The constraint on practical deployment is the cost of proof generation, and within modern proof systems **multi-scalar multiplication consumes between 70% and 90% of total prover runtime**. MSM is the bottleneck, and the obvious target for hardware acceleration.
@@ -69,20 +84,3 @@ The empirical campaign uses two distinct platforms:
 - **StarHPC cluster:** 8× NVIDIA A100 SXM4 (80 GB each) on AMD EPYC 7513 nodes; 8× NVIDIA H100 SXM5 on AMD EPYC 9334 nodes. 1024 GB of host memory per node, dispatched via SLURM.
 
 The implementation is built on Rust 1.91.1 and CUDA 12.0/12.4, with the `pallas-gpu` crate statically linking a CUDA library compiled per target architecture (`sm_89` workstation, `sm_80` A100, `sm_90` H100). The Nova integration is a fork at commit `27ea224`; `halo2curves` 0.9.0 provides the Pallas field primitives. Input sizes range from n = 100K to n = 200M.
-
----
-
-<div className="text-center text-zinc-600 italic">
-Approved by the thesis committee on May 13, 2026.
-</div>
-
-<div className="text-center">
-<a
-  href="/Thesis.pdf"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="inline-block px-6 py-3 mt-4 font-medium text-white no-underline rounded-md bg-zinc-900 hover:bg-zinc-700 transition-colors"
->
-  Read the full thesis (PDF) &rarr;
-</a>
-</div>
