@@ -34,7 +34,7 @@ export default function About() {
 								</h2>
 								<div className="space-y-4 text-zinc-400 leading-relaxed">
 									<p>
-										I'm a recent CS graduate now finishing my master's degree, with a focus on cybersecurity and hardware-accelerated cryptography. My interests span intrusion detection, red teaming, GPU and hardware acceleration, applied machine learning, and full-stack development, particularly where low-level thinking and real-world impact intersect.
+										I'm a recent CS graduate now finishing my master's degree, with a focus on cybersecurity, hardware-accelerated cryptography, and applied machine learning. My interests span intrusion detection, red teaming, GPU and hardware acceleration, classical and deep ML on tabular data, and full-stack development, particularly where low-level thinking and real-world impact intersect.
 									</p>
 									<p>
 										Outside of academics, I've been deeply involved in the computing community on campus. I founded and served as the first president of the largest computing club at my university, and chaired the ACM chapter at Hofstra, an organization with over 50 years of history. These roles shaped how I think about collaboration, leadership, and building things that last.
@@ -58,6 +58,15 @@ export default function About() {
 										<div className="text-zinc-300 font-medium">Master's Student & Researcher</div>
 										<div className="text-zinc-400 text-sm mt-1">
 											Completed thesis on hardware acceleration for ZK proofs (17.9x speedup on 8x A100)
+										</div>
+									</div>
+
+									<div className="relative pl-8 border-l-2 border-zinc-800">
+										<div className="absolute w-3 h-3 bg-zinc-700 rounded-full -left-[7px] top-1"></div>
+										<div className="text-sm text-zinc-500 mb-1">Spring 2026</div>
+										<div className="text-zinc-300 font-medium">Applied AI &amp; Machine Learning</div>
+										<div className="text-zinc-400 text-sm mt-1">
+											Graduate coursework in AI (CSC 158) and Machine Learning (CSC 272). Built end-to-end pipelines for reinforcement learning, deep classification and regression, and Random Forest / ANN ensembles on real datasets.
 										</div>
 									</div>
 
