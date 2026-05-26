@@ -22,7 +22,7 @@ export default function About() {
 							About Me
 						</h1>
 						<div className="w-24 h-px mx-auto bg-gradient-to-r from-zinc-500/0 via-zinc-500 to-zinc-500/0" />
-					<p className="text-zinc-400">CS grad student, security researcher, and builder.</p>
+					<p className="text-zinc-400">CS grad student and builder, working across cryptography, GPU/HPC, applied machine learning, and security.</p>
 					</div>
 
 					{/* Bio Section */}
@@ -34,7 +34,7 @@ export default function About() {
 								</h2>
 								<div className="space-y-4 text-zinc-400 leading-relaxed">
 									<p>
-										I'm a recent CS graduate now pursuing my master's degree, with a focus on cybersecurity. My interests span intrusion detection, red teaming, hardware design, and full-stack development, particularly where low-level thinking and real-world impact intersect.
+										I'm a recent CS graduate now finishing my master's degree, with a focus on cybersecurity and hardware-accelerated cryptography. My interests span intrusion detection, red teaming, GPU and hardware acceleration, applied machine learning, and full-stack development, particularly where low-level thinking and real-world impact intersect.
 									</p>
 									<p>
 										Outside of academics, I've been deeply involved in the computing community on campus. I founded and served as the first president of the largest computing club at my university, and chaired the ACM chapter at Hofstra, an organization with over 50 years of history. These roles shaped how I think about collaboration, leadership, and building things that last.
@@ -57,7 +57,7 @@ export default function About() {
 										<div className="text-sm text-zinc-500 mb-1">Present</div>
 										<div className="text-zinc-300 font-medium">Master's Student & Researcher</div>
 										<div className="text-zinc-400 text-sm mt-1">
-											Researching hardware acceleration for ZK proofs
+											Completed thesis on hardware acceleration for ZK proofs (17.9x speedup on 8x A100)
 										</div>
 									</div>
 
@@ -101,6 +101,9 @@ export default function About() {
 										Cryptographic Protocols
 									</li>
 									<li className="flex items-start">
+										Applied Machine Learning
+									</li>
+									<li className="flex items-start">
 										Distributed Systems
 									</li>
 								</ul>
@@ -117,10 +120,13 @@ export default function About() {
 										Cryptography & Security
 									</li>
 									<li className="flex items-start">
+										GPU Programming (CUDA, Rust)
+									</li>
+									<li className="flex items-start">
 										Systems and Embedded Programming
 									</li>
 									<li className="flex items-start">
-										Hardware and circuit design
+										Machine Learning (PyTorch, scikit-learn)
 									</li>
 									<li className="flex items-start">
 										Full Stack Development
@@ -140,6 +146,9 @@ export default function About() {
 								<div className="text-zinc-400 leading-relaxed">
 									<p className="mb-4">
 										I recently completed my master's thesis on hardware acceleration for Zero Knowledge Proof systems under Dr. Xiang Fu, comparing multi-scalar multiplication performance across CPU, consumer GPU, and a multi-GPU HPC cluster. The final implementation reached a 17.9x end-to-end speedup over the CPU baseline on eight NVIDIA A100s, and produced empirical guidance on which hardware tier to use at which input size.
+									</p>
+									<p className="mb-4">
+										Alongside the thesis, I've been deepening my applied machine learning practice through graduate coursework, building end-to-end pipelines for tabular classification, regression, and reinforcement learning. Recent projects include a Random Forest and ANN sweep predicting Formula 1 race outcomes on the Ergast dataset, PyTorch MLPs for TMDB box-office regression and Titanic survival, and tabular Q-learning vs SARSA on Gymnasium's LunarLander.
 									</p>
 									<p>
 										I also serve as a Senior Student IT Technician at the Maurice A. Deane School of Law, where I've led projects to upgrade and deploy systems that improve campus security and operational efficiency. Alongside that, I tutor and TA for computer science courses, helping students build intuition for concepts that don't always come easy.
