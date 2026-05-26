@@ -33,7 +33,7 @@ Prior work had evaluated individual hardware platforms in isolation, but there w
 
 ## The Approach
 
-The implementation targets the Pallas elliptic curve and integrates with the **Nova folding-scheme prover** through a feature-gated substitution at Nova's commitment trait, leaving the upstream codebase otherwise unmodified. The GPU path is a hybrid Rust/CUDA codebase that evolves through four design points, each one motivated by the architectural bottleneck the previous version exposed:
+The implementation targets the Pallas elliptic curve and integrates with the **Nova folding-scheme prover** through a feature-gated substitution at Nova's commitment trait, leaving the upstream codebase otherwise unmodified. The GPU path is a [hybrid Rust/CUDA codebase](/projects/pallas-gpu) that evolves through four design points, each one motivated by the architectural bottleneck the previous version exposed:
 
 - **V1: Shared-memory spinlock baseline.** Threads contend for a 255-bucket array in shared memory. Correct, but structurally bounded by a 16.7% SM occupancy ceiling on the RTX 4080. **Peak: 2.05x.**
 - **V2: Sort-based Pippenger.** CUB radix sort over 12-bit signed-digit windows pre-groups contributions per bucket, eliminating contention and lifting bucket state out of shared memory entirely. **Peak: 3.7x at n = 200K.**
@@ -83,4 +83,4 @@ The empirical campaign uses two distinct platforms:
 - **Local workstation:** NVIDIA RTX 4080 (16 GB), Intel Core i7-13700K, 32 GB DDR5, Ubuntu 24.04 LTS, NVIDIA driver 580.126.09.
 - **StarHPC cluster:** 8× NVIDIA A100 SXM4 (80 GB each) on AMD EPYC 7513 nodes; 8× NVIDIA H100 SXM5 on AMD EPYC 9334 nodes. 1024 GB of host memory per node, dispatched via SLURM.
 
-The implementation is built on Rust 1.91.1 and CUDA 12.0/12.4, with the `pallas-gpu` crate statically linking a CUDA library compiled per target architecture (`sm_89` workstation, `sm_80` A100, `sm_90` H100). The Nova integration is a fork at commit `27ea224`; `halo2curves` 0.9.0 provides the Pallas field primitives. Input sizes range from n = 100K to n = 200M.
+The implementation is built on Rust 1.91.1 and CUDA 12.0/12.4, with the [`pallas-gpu`](/projects/pallas-gpu) crate statically linking a CUDA library compiled per target architecture (`sm_89` workstation, `sm_80` A100, `sm_90` H100). The Nova integration is a fork at commit `27ea224`; `halo2curves` 0.9.0 provides the Pallas field primitives. Input sizes range from n = 100K to n = 200M.
