@@ -1,0 +1,75 @@
+---
+title: "Epistemic Uncertainty-Aware Defect Detection"
+description: "First-author paper on letting a defect classifier abstain when it is uncertain. On 266,170 FDA MAUDE device reports, abstaining on 10% of cases cuts classification error by 48%."
+date: "2026-10-06"
+published: true
+url: "https://arxiv.org/abs/2610.09057"
+repository: raham24/Epistemic-Uncertainty-Aware-Defect-Detection-for-Quality-Control-in-Medical-Device-Manufacturing
+---
+
+<div className="text-center">
+A machine learning framework for quality control in medical device manufacturing that knows when not to answer. Written with Dr. Marco Romanelli and Dr. Roche C. de Guzman at Hofstra University, on NSF- and NIH-funded research.
+</div>
+
+<div className="text-center text-zinc-600 italic mt-6">
+Raham A. Butt, Marco Romanelli, Roche C. de Guzman. arXiv:2610.09057 [cs.AI], submitted October 6, 2026.
+</div>
+
+<div className="text-center">
+<a
+  href="https://arxiv.org/pdf/2610.09057"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-block px-6 py-3 mt-4 font-medium text-white no-underline rounded-md bg-zinc-900 hover:bg-zinc-700 transition-colors"
+>
+  Read the preprint (PDF) &rarr;
+</a>
+</div>
+
+## The Problem With a Confident Classifier
+
+Automated defect detection in medical device manufacturing is a high-stakes classification problem, and the usual way to build one is to train a model that always produces a label. That is exactly the wrong behaviour near a decision boundary. When a model is genuinely uncertain, a forced prediction is not a cheap mistake: it is a missed defect in a device that goes into a person, or a false alarm that halts a production line.
+
+The distinction that matters here is **epistemic** uncertainty, the uncertainty that comes from the model not knowing rather than from irreducible noise in the process. The paper asks a narrow, testable question: if the model is allowed to decline the cases where its epistemic uncertainty is high, does the reliability of the predictions it *does* make improve enough to be worth the coverage it gives up?
+
+## The Framework
+
+The answer is a cost-sensitive classifier with a **reservation option**: an extra output head the model can route probability mass to instead of committing to a class. Rather than the standard cross-entropy objective, training maximises
+
+```
+W = Σ_j  p_j · log( k · p̂_j + p̂_{C+1} )
+```
+
+where `p̂_{C+1}` is the reservation output and `k` is a trade-off hyperparameter. Raising `k` pushes the model toward predicting; lowering it pushes the model toward abstaining. At inference the rule is simply to accept the prediction when the largest class probability exceeds the reservation probability, and reject otherwise.
+
+Two results characterise when this helps, rather than leaving it as a heuristic:
+
+- **Theorem III.1** derives the optimal allocation between prediction and reservation from the KKT conditions, giving an adaptive threshold of `p̂*_{C+1} / k` rather than a hand-tuned confidence cutoff.
+- **Theorem III.2** bounds the useful range of `k`. Below `k = 1`, full reservation is optimal and the model abstains on everything; above `k = C`, reservation never fires and the model degenerates to an ordinary classifier. The interesting behaviour lives strictly between.
+
+## Experiments
+
+**Synthetic benchmark.** A three-class process-defect task (no defect, open circuit, solder bridging) over six process features, run through Head 1 of a multi-head cascade MLP: two hidden layers of 256 units, ReLU, dropout 0.1, Adam at 1e-3, early stopping. A harder variant turns up class-posterior overlap through a target Bayes-error parameter, so the method can be tested as the problem gets genuinely ambiguous rather than only when it is easy. Abstaining on **9% of decisions reduced risk by up to 63%** against no abstention. Every configuration was run across five independent seeds.
+
+**Real device reports.** The real-data evaluation uses **266,170 FDA MAUDE adverse event reports** across four severity classes (malfunction, basic injury, serious injury, death), represented as TF-IDF unigrams and bigrams over up to 50,000 features, with label-leaking sentences and exact duplicates stripped out before training. The classifier is a two-layer MLP (256 and 128 units, Adam at 1e-3, weight decay 1e-4). The headline result: a **10% abstention rate cuts classification error by 48%**, and pulling coverage down to roughly **70% yields near-perfect accuracy on the samples that are kept**.
+
+The practical reading is that abstention gives an operator an explicit, tunable dial on reliability. You choose the coverage you can afford to lose, and you get a quantified reduction in error on everything the model still answers.
+
+## The Knowledge Graph
+
+The heterogeneous manufacturing and device-report data behind the experiments is represented as a knowledge graph. The Medical Device Knowledge Graph contributed here holds **17.7 million triples across 29 classes and 887,200 subjects**, built from FDA data. It is registered in the Open Knowledge Network registry under the Proto-OKN project and is publicly queryable through a FRINK SPARQL endpoint, which makes the benchmark reproducible by anyone rather than only by us.
+
+## Contributions
+
+As the paper states them:
+
+1. A reproducible real-world benchmark drawn from a medical device case study, publicly accessible as a knowledge graph through Proto-OKN.
+2. An investigation of detection failures that arise specifically from epistemic uncertainty, extending prior root-cause analysis work in semiconductor manufacturing to medical device defect detection.
+3. A simple and effective mitigation built on a cost-sensitive framework that allows abstention, with a mathematical-programming analysis of the regimes where it helps and where it cannot.
+4. Experiments across levels of class-posterior overlap on the synthetic benchmark, repeated over five seeds.
+
+## Hardware and Funding
+
+Development ran on Apple Silicon; the main sweeps ran on a SLURM-managed cluster with NVIDIA A100 and H100 GPUs, one GPU per run. Implemented in PyTorch.
+
+The work is supported by NSF Award No. 2535091 (UNC-Chapel Hill subaward 5136002 to Hofstra University), NIH/NIBIB R25EB035522, and NSF Award No. 2320735, which funds the StarHPC cluster the experiments ran on.

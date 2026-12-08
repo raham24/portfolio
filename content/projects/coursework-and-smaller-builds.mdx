@@ -1,0 +1,75 @@
+---
+title: "Coursework & Smaller Builds"
+description: "A collection of the smaller things: a 16-bit virtual machine, offensive security and Linux hardening coursework, a Flutter social app, an agentic homelab pipeline, and two classic algorithms in Java."
+date: "2025-06-01"
+published: true
+---
+
+<div className="text-center">
+Not everything warrants its own page. These are the course projects, experiments, and single-purpose repositories that are still worth a look, grouped roughly from lowest level to highest.
+</div>
+
+## Abstract-Machine
+
+**16-bit virtual machine in C++** &middot; Fall 2023
+
+A virtual machine built from the instruction set up, with a MASM-like assembly language on top of it.
+
+- Designed and implemented a 16-bit abstract machine with its own assembly instruction set.
+- Built the virtual CPU: multiple 16-bit registers, stack management, and memory addressing.
+- Wrote the instruction parser and execution engine covering arithmetic, logical, and control flow operations.
+
+The useful part was being forced to decide what the machine *is* before writing anything that runs on it. Register count, addressing modes, and how control flow resolves all stop being abstractions when you have to implement the fetch-decode-execute loop yourself.
+
+## Offensive Security and Exploit Development
+
+**Secure Systems / Ethical Hacking (CSC 215)** &middot; September 2024 to December 2024 &middot; Metasploit, GDB, Ghidra, IDA Free
+
+A semester of working from the attacker's side, in controlled environments.
+
+- Wrote 5+ custom Metasploit modules and ran attack simulations across three controlled environments.
+- Reverse engineered 10+ binaries with GDB, Ghidra, and IDA Free, identifying buffer overflows and implementing countermeasures against them.
+- Found SQL injection and command injection flaws caused by unsanitized input in web application targets, exploited them to confirm real impact, then wrote risk-rated assessments with concrete fixes: parameterized queries, input validation, and removing direct shell calls.
+- Analyzed memory dumps and core files to trace crash root causes and document security-critical issues.
+
+Finding a vulnerability and proving it is exploitable are different amounts of work, and the gap between them is where most of the learning was.
+
+## Linux Security Administration
+
+**System hardening and incident response** &middot; October 2023 to December 2023 &middot; Linux, Apache, SSL/TLS, LDAP, tcpdump, strace
+
+The defensive counterpart: building systems that hold up rather than breaking ones that do not.
+
+- Configured and hardened 5+ Linux systems running Apache with SSL/TLS, reducing attack surface through vulnerability assessment.
+- Implemented LDAP authentication with access controls, applying defense in depth across three permission tiers.
+- Traced system calls with strace and analyzed traffic with tcpdump, surfacing 10+ anomalous behavior patterns.
+- Diagnosed and remediated network security incidents, documenting root-cause analyses and remediation steps as a reusable incident response playbook.
+
+## UniLoop
+
+**Social app for educational institutions** &middot; September 2024 to December 2024 &middot; Flutter, Dart, Flask, PostgreSQL
+
+An Android app for student interaction and networking inside a university.
+
+- Built the mobile client in Flutter and Dart.
+- Developed a Flask backend exposing REST endpoints to the app, with relational models in PostgreSQL.
+- Kept client and server concerns cleanly separated behind the REST boundary, so the two could move independently.
+
+## Agentic Development Pipeline and Void Runner
+
+**Self-hosted coding agents** &middot; 2026 &middot; Claude Code, OpenClaw, Ubuntu, Roblox
+
+An experiment in moving development off the terminal entirely.
+
+- Set up a self-hosted pipeline on an Ubuntu homelab server (NucBox M7 Pro) that orchestrates Claude Code and OpenClaw coding agents.
+- Wired WhatsApp triggers that dispatch tasks to those agents, so features can be built remotely and asynchronously from a phone.
+- Built **Void Runner**, a space-themed infinite obby on Roblox, as the thing the pipeline actually ships.
+
+## Classic Algorithms in Java
+
+**2023**
+
+Two implementations written to understand the algorithms rather than to use a library:
+
+- **A\* pathfinding**, including the heuristic and the open/closed set bookkeeping that makes it admissible.
+- **Needleman-Wunsch sequence alignment**, the dynamic programming approach to global alignment of two biological sequences.
