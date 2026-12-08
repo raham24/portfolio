@@ -5,7 +5,7 @@ import Particles from "./components/particles";
 const navigation = [
   { name: "About Me", href: "/about" },
   { name: "Projects", href: "/projects" },
-  { name: "Contact", href: "/contact" },
+  { name: "Connect", href: "/contact" },
 ];
 
 export default function Home() {

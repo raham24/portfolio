@@ -1,5 +1,5 @@
 "use client";
-import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { Github, GraduationCap, Linkedin, Mail, Twitter } from "lucide-react";
 import Link from "next/link";
 import { Navigation } from "../components/nav";
 import { Card } from "../components/card";
@@ -23,6 +23,12 @@ const socials = [
 		label: "Github",
 		handle: "Raham",
 	},
+	{
+		icon: <GraduationCap size={20} />,
+		href: "https://scholar.google.com/citations?user=O-Mz3KQAAAAJ&hl=en",
+		label: "Google Scholar",
+		handle: "Publications",
+	},
 ];
 
 export default function Example() {
@@ -32,21 +38,21 @@ export default function Example() {
 			<div className="container flex flex-col items-center justify-center min-h-screen px-4 mx-auto gap-12">
 				<div className="text-center space-y-4 animate-fade-in-fast" style={{ animationDelay: "0s", animationFillMode: "both" }}>
 					<h2 className="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl font-display">
-						Contact
+						Connect
 					</h2>
 					<div className="w-24 h-px mx-auto bg-gradient-to-r from-zinc-500/0 via-zinc-500 to-zinc-500/0" />
 					<p className="text-zinc-400">
-						Reach out through any of these.
+						Find me here.
 					</p>
 				</div>
 
-				<div className="grid w-full grid-cols-1 gap-8 mx-auto sm:grid-cols-3 lg:gap-16 animate-fade-in-fast" style={{ animationDelay: "0.2s", animationFillMode: "both" }}>
+				<div className="grid w-full grid-cols-1 gap-8 mx-auto sm:grid-cols-2 lg:grid-cols-4 lg:gap-8 animate-fade-in-fast" style={{ animationDelay: "0.2s", animationFillMode: "both" }}>
 					{socials.map((s) => (
 						<Card key={s.label}>
 							<Link
 								href={s.href}
 								target="_blank"
-								className="p-4 relative flex flex-col items-center gap-4 duration-700 group md:gap-8 md:py-24  lg:pb-48  md:p-16"
+								className="p-4 relative flex flex-col items-center gap-4 duration-700 group md:gap-6 md:py-16 lg:pb-32 md:p-10"
 							>
 								<span
 									className="absolute w-px h-2/3 bg-gradient-to-b from-zinc-500 via-zinc-500/50 to-transparent"
@@ -56,7 +62,7 @@ export default function Example() {
 									{s.icon}
 								</span>{" "}
 								<div className="z-10 flex flex-col items-center">
-									<span className="lg:text-xl font-medium duration-150 xl:text-3xl text-zinc-200 group-hover:text-white font-display">
+									<span className="text-lg font-medium duration-150 text-center break-words lg:text-base xl:text-xl text-zinc-200 group-hover:text-white font-display">
 										{s.handle}
 									</span>
 									<span className="mt-4 text-sm text-center duration-1000 text-zinc-400 group-hover:text-zinc-200">

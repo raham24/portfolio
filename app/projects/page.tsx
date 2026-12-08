@@ -7,12 +7,15 @@ import { Article } from "./article";
 
 export default async function ProjectsPage() {
 
-  const featured = allProjects.find((project) => project.slug === "thesis")!;
-  const top2 = allProjects.find((project) => project.slug === "pallas-gpu")!;
-  const top3 = allProjects.find((project) => project.slug === "f1-classification")!;
-  const top4 = allProjects.find((project) => project.slug === "phishnet")!;
-  const top5 = allProjects.find((project) => project.slug === "ctf-recon")!;
-  const top6 = allProjects.find((project) => project.slug === "robi")!;
+  const featured = allProjects.find(
+    (project) => project.slug === "uncertainty-aware-defect-detection",
+  )!;
+  const top2 = allProjects.find((project) => project.slug === "thesis")!;
+  const top3 = allProjects.find((project) => project.slug === "pallas-gpu")!;
+  const top4 = allProjects.find((project) => project.slug === "f1-classification")!;
+  const top5 = allProjects.find((project) => project.slug === "phishnet")!;
+  const top6 = allProjects.find((project) => project.slug === "airsecure")!;
+  const top7 = allProjects.find((project) => project.slug === "lunarlander-rl")!;
   const highlightSlugs = new Set([
     featured.slug,
     top2.slug,
@@ -20,8 +23,9 @@ export default async function ProjectsPage() {
     top4.slug,
     top5.slug,
     top6.slug,
+    top7.slug,
   ]);
-  const secondaryHighlights = [top4, top5, top6];
+  const secondaryHighlights = [top4, top5, top6, top7];
   const sorted = allProjects
     .filter((p) => p.published)
     .filter((project) => !highlightSlugs.has(project.slug))
@@ -95,7 +99,7 @@ export default async function ProjectsPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 mx-auto lg:mx-0 md:grid-cols-3 animate-fade-in-fast" style={{ animationDelay: "0.45s", animationFillMode: "both" }}>
+          <div className="grid grid-cols-1 gap-4 mx-auto lg:mx-0 md:grid-cols-2 animate-fade-in-fast" style={{ animationDelay: "0.45s", animationFillMode: "both" }}>
             {secondaryHighlights.map((project) => (
               <Card key={project.slug}>
                 <Article project={project} />
