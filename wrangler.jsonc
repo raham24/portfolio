@@ -1,0 +1,10 @@
+{
+	// Static-assets-only Worker: `next build` with `output: "export"`
+	// writes the whole site to ./out, and this Worker just serves it.
+	"name": "portfolio",
+	"compatibility_date": "2026-12-09",
+	"assets": {
+		"directory": "./out",
+		"not_found_handling": "404-page"
+	}
+}

@@ -9,20 +9,20 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://rahambutt.com'),
   title: {
     default: "Raham Butt",
-    template: "%s | chronark.com",
+    template: "%s | Raham Butt",
   },
   description: "Portfolio of Raham Butt",
   openGraph: {
     title: "Raham Butt",
     description:
       "I build and I hack things.",
-    url: "https://github.com/raham24",
+    url: "/",
     siteName: "Raham Butt",
     images: [
       {
-        url: "https://chronark.com/og.png",
-        width: 1920,
-        height: 1080,
+        url: "/og.png",
+        width: 1200,
+        height: 630,
       },
     ],
     locale: "en-US",
@@ -40,8 +40,9 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: "Chronark",
+    title: "Raham Butt",
     card: "summary_large_image",
+    images: ["/og.png"],
   },
 };
 const inter = Inter({
